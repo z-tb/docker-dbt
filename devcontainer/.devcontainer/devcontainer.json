@@ -1,0 +1,48 @@
+{
+  "name": "dbt",
+
+  // Python 3.11 slim devcontainer base — includes a non-root 'vscode' user with
+  // passwordless sudo, git, common CLI tools, and Python already on PATH.
+  "image": "mcr.microsoft.com/devcontainers/python:3.11-bullseye",
+
+  // No features needed — common-utils is already in the base image, and Terraform
+  // is installed via on-create.sh using the HashiCorp apt repo (more reliable than
+  // the devcontainer feature which has a flaky Yarn GPG key dependency on bullseye).
+  "features": {},
+
+  // VS Code connects as the 'vscode' user.
+  // updateRemoteUserUID (default: true) remaps vscode's UID:GID to match the
+  // *host* user that opened the workspace, so volume-mounted files have correct
+  // ownership inside the container.
+  "remoteUser": "vscode",
+  "updateRemoteUserUID": true,
+
+  // Runs once after the container is first created (not on every restart).
+  // Installs system libs required by dbt-spark/SASL, then pip-installs dbt adapters.
+  "onCreateCommand": "bash .devcontainer/on-create.sh",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        // dbt IDE support — autocomplete, lineage, query previews
+        "dbt-labs.dbt-power-user",
+        // Python language server
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        // SQL formatting (works alongside dbt-power-user)
+        "inferrinizzard.prettier-sql-vscode"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        // Tell dbt Power User where dbt lives
+        "dbt.dbtPath": "/usr/local/bin/dbt"
+      }
+    }
+  }
+
+  // Uncomment to add named volume mounts, e.g. for ~/.dbt profiles:
+  //
+  // "mounts": [
+  //   "source=${localEnv:HOME}/.dbt,target=/home/vscode/.dbt,type=bind,consistency=cached"
+  // ]
+}
