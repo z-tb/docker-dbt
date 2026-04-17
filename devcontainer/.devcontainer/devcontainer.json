@@ -4,6 +4,9 @@
   // Python 3.11 slim devcontainer base — includes a non-root 'vscode' user with
   // passwordless sudo, git, common CLI tools, and Python already on PATH.
   "image": "mcr.microsoft.com/devcontainers/python:3.11-bullseye",
+  
+  // Remove the container when it's stopped to avoid stale containers/credentials lingering around
+  "runArgs": ["--rm"],
 
   // No features needed — common-utils is already in the base image, and Terraform
   // is installed via on-create.sh using the HashiCorp apt repo (more reliable than

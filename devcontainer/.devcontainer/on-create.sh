@@ -11,15 +11,17 @@ sudo rm -f /etc/apt/sources.list.d/yarn.list
 echo "==> Installing system libraries (SASL / ODBC / compiler / Terraform deps)"
 sudo apt-get update -qq
 sudo apt-get install -y --no-install-recommends \
+    gcc \
+    gnupg \
     libsasl2-dev \
     libsasl2-modules \
-    unixodbc-dev \
-    gcc \
-    python3-dev \
     libpq-dev \
-    gnupg \
-    software-properties-common \
+    iputils-ping \
     lsb-release \
+    pass \
+    python3-dev \
+    software-properties-common \
+    unixodbc-dev \
     wget
 
 echo "==> Installing Terraform via HashiCorp apt repo"

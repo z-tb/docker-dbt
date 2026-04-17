@@ -1,9 +1,9 @@
 # .devcontainer/requirements-dbt.txt
 #
-# dbt adapter versions — all pinned to the 1.8.x minor series.
+# dbt adapter versions — all pinned to the current 1.11.x minor series.
 #
-# Compatibility matrix: https://docs.getdbt.com/docs/core-versions
-# Python 3.11 is supported by all adapters below as of their 1.8.x releases.
+# Compatibility matrix: https://docs.getdbt.com/docs/dbt-versions
+# Python 3.11 is supported by all adapters below as of their 1.11.x releases.
 #
 # To pin to exact patch versions for full reproducibility, run:
 #   pip install -r requirements-dbt.txt
@@ -11,12 +11,12 @@
 # and commit the .lock file.
 
 # Core — always install first; adapter versions must match
-dbt-core~=1.8.0
+dbt-core~=1.11.0
 
 # Adapters — minor version must align with dbt-core above
-dbt-postgres~=1.8.0
-dbt-redshift~=1.8.0
-dbt-snowflake~=1.8.0
+dbt-postgres~=1.10.0
+dbt-redshift~=1.10.0
+dbt-snowflake~=1.11.0
 
 # Spark — 'all' extra pulls in pyhive + pyodbc + databricks-sql-connector
-dbt-spark[all]~=1.8.0
+dbt-spark[all]~=1.10.0
